@@ -101,7 +101,7 @@ An initial quality check showed minor [anomalies](Images/GCP_05_data_anomalies.j
 
 | Step | Solution           | Comments      |  
 |------------------|---------------------------|----------------------|
-| Data upload | [Google Cloud storage bucket](Images/GCP_01_cloud_storage.jpg) with access rights for customer | Use personalized account of Service Account for M:M communication. |
+| Data upload | [Google Cloud storage bucket](Images/GCP_01_cloud_storage.jpg) with access rights for customer | Use a personal account or a service account for machine-to-machine communication. |
 | Data ingestion | Scheduled [Google Data Transfer](Images/GCP_04_automated_datatransfer_check.jpg) into prepared BigQuery datasets and tables. Data gets mirrored for a full update. | Chance for improvement: use Google Cloud Functions to detect new files and start the workflow automatically |
 | ETL pipeline | Separate scripts for cleaning and transformation on three [data layers](Images/gcp_07_tables_ready.jpg) (stage, integration, consumer). Automation via the [BigQuery Pipeline](Images/gcp_08_pipeline_scheduler.jpg) functionality | Manual script for [quality check](Images/gcp_09_quality_control.jpg). Chance for improvement: automation with DBT |
 | Visualization | [Looker Studio](https://lookerstudio.google.com/s/k1Ack_vEUV8) directly connected to BigQuery with data refresh every 12 hours | Chance for improvement: use Google Groups for better access control | 
