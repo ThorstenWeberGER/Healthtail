@@ -10,7 +10,7 @@ The project is an Analytics Engineering solution focused on optimizing the clini
 
 The analysis and visualization in Looker Studio gave executive leadership three more findings:
 
-- Hypertrophic Cardiomyopathy and Hip Dysplasia are the top diagnoses. Cancer treatments, however, lead in average cost per patient (€125/visit), which informs pricing and inventory needs.
+- Hypertrophic Cardiomyopathy and Hip Dysplasia are the top diagnoses. Cancer treatments, however, lead in average medication cost per visit (€125), which informs pricing and inventory needs.
 - The dashboard shows a *strong decrease in patient visits*. This triggered immediate recommendations to investigate and intervene.
 - The clinic treats mainly cats, dogs and hamsters, so there is upside potential. It should investigate diversifying.
 
@@ -55,7 +55,7 @@ The data comes in three CSV files. They need cleaning and transformation into tw
 
 | `patients.csv` | `visits.csv`           | `invoices.csv`      |  
 |------------------|---------------------------|----------------------|
-| <a href="Images/table_patients.png"><img src="Images/\table_patients.png" width="80"/></a> | <a href="Images/table_visits.png"><img src="Images/table_visits.png" width="80"/></a> | <a href="Images/table_invoices.png"><img src="Images/table_invoices.png" width="80"/></a> |
+| <a href="Images/table_patients.png"><img src="Images/table_patients.png" width="80"/></a> | <a href="Images/table_visits.png"><img src="Images/table_visits.png" width="80"/></a> | <a href="Images/table_invoices.png"><img src="Images/table_invoices.png" width="80"/></a> |
 
 ### Two data models
 
@@ -127,11 +127,15 @@ An initial quality check showed minor [anomalies](Images/GCP_05_data_anomalies.j
 ├── Deliverables/
 │   ├── Looker Studio Report.url
 │   ├── step1.sql - for cleaning and aggregation
-│   └── step2.sql - for answering business questions
+│   ├── step2.sql - for answering business questions
+│   └── video.url
 │ `Defaults`
+├── docs/
 ├── Images/
 ├── .gitattributes
 ├── .gitignore
-├── license
-└── readme.md
+├── Healthtail.code-workspace
+├── LICENSE
+├── README-ICHOTOLOT.md
+└── README.md
 ```
