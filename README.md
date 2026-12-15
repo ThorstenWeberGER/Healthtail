@@ -1,6 +1,6 @@
-# 🚀 Apex Pet Health: Building a Fully Automated, E2E Analytics Pipeline on Google Cloud ☁️
+![Apex Pet Health: an automated pipeline on Google Cloud turns three raw CSV files from a vet clinic into a Looker Studio dashboard. The banner shows the real dashboard with patient visits, medication costs and top diagnoses.](docs/hero-banner.png)
 
-![Images\apex_pet_health_logo_small.png](Images/apex_pet_health_logo_small.png)
+# 🚀 Apex Pet Health: Building a Fully Automated, E2E Analytics Pipeline on Google Cloud ☁️
 
 ## Project purpose
 
