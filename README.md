@@ -1,6 +1,6 @@
-# Apex Pet Health: a fully automated, end-to-end analytics pipeline on Google Cloud
+![Apex Pet Health: an automated pipeline on Google Cloud turns three raw CSV files from a vet clinic into a Looker Studio dashboard. The banner shows the real dashboard with patient visits, medication costs and top diagnoses.](docs/hero-banner.png)
 
-![Images\apex_pet_health_logo_small.png](Images/apex_pet_health_logo_small.png)
+# Apex Pet Health: a fully automated, end-to-end analytics pipeline on Google Cloud
 
 A veterinary clinic purchased €2.1M in medications but prescribed only €1.3M, which ties up substantial capital. I found this significant *inventory issue* with an end-to-end analytics pipeline that I designed and deployed on the **Google Cloud Platform** (GCP).
 
