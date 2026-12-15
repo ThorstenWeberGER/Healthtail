@@ -1,91 +1,84 @@
 ![Apex Pet Health: an automated pipeline on Google Cloud turns three raw CSV files from a vet clinic into a Looker Studio dashboard. The banner shows the real dashboard with patient visits, medication costs and top diagnoses.](docs/hero-banner.png)
 
-# 🚀 Apex Pet Health: Building a Fully Automated, E2E Analytics Pipeline on Google Cloud ☁️
+# Apex Pet Health: a fully automated, end-to-end analytics pipeline on Google Cloud
 
-## Project purpose
+A veterinary clinic purchased €2.1M in medications but prescribed only €1.3M, which ties up substantial capital. I found this significant *inventory issue* with an end-to-end analytics pipeline that I designed and deployed on the **Google Cloud Platform** (GCP).
 
-Delighted to share my latest project — an end-to-end Analytics Engineering solution for a veterinary clinic focused on optimizing patient management and financial health. The core challenge: move from manual, inefficient data handling to real-time insights and full automation.
+The project is an Analytics Engineering solution focused on optimizing the clinic's patient management and financial health. The core challenge was to move from manual, inefficient data handling to real-time insights and full automation. The result is a **production-ready ETL pipeline**.
 
-I designed and deployed a **production-ready ETL-pipeline** using the **Google Cloud Platform** (GCP), demonstrating how modern tooling can turn raw data into fast, high-impact decisions.
+## Findings for the clinic
 
-## Tech Stack 
+The analysis and visualization in Looker Studio gave executive leadership three more findings:
 
-* **Cloud Platform**: Google Cloud Platform (GCP) ☁️ (Automation, Service Accounts, Data Transfer).
-
-* **Data Warehouse**: BigQuery (Used for high-speed storage, cleaning, transformation, and direct BI connection).
-
-* **Visualization**: Looker Studio (For creating interactive KPI dashboards and data storytelling).
-
-* **Foundational Tech**: SQL, Python, PostgreSQL, Git.
-
-## The Learning Journey: From Manual Setup to Enterprise Automation
-
-This project's real value was stretching beyond the requirements to learn the pros and cons of different approaches. I conducted a **comparative analysis of three pipeline architectures** to understand efficiency and readiness:
-
-1. **Local/Manual ⭐**: Pure PostgreSQL setup for all tasks—100% manual and inefficient.
-
-2. **Pythonic ⭐⭐**: Local storage, Python cleaning/modeling, BigQuery ingestion via API—partially automated.
-
-3. **Google Cloud ⭐⭐⭐** (Final Delivery): Fully automated E2E pipeline using GCP Services (Storage, Data Transfer, BigQuery Pipeline functions) for a highly efficient, production-ready solution.
-
-> **Key takeaway**: GCP allows for seamless tool integration, enabling a truly automated, enterprise-ready data delivery process.
-
-## Technical Achievements
-
-* **Full Automation**: Implemented a 100% automated ETL pipeline on GCP (replacing manual, local setups) using Data Transfer form Cloud Storage into BigQuery and scheduled pipelines.
-
-* **Advanced Data Cleaning**: Used SQL Regular Expressions (RegEx) to rigorously clean and standardize messy source fields (e.g., owner names, phone numbers) ensuring high data quality.
-
-* **Data Modeling**: Designed two distinct BigQuery data models to optimize performance for specific business domains (Medication Inventory/Costs and Patient Diagnosis Trends).
-
-## Business Value & Actionable Insights
-
-The analysis and visualization in Looker delivered immediate, high-impact findings for executive leadership.
+- Hypertrophic Cardiomyopathy and Hip Dysplasia are the top diagnoses. Cancer treatments, however, lead in average cost per patient (€125/visit), which informs pricing and inventory needs.
+- The dashboard shows a *strong decrease in patient visits*. This triggered immediate recommendations to investigate and intervene.
+- The clinic treats mainly cats, dogs and hamsters, so there is upside potential. It should investigate diversifying.
 
 ![Dashboard](Images/apex_dashboard.png)[Link](https://lookerstudio.google.com/s/k1Ack_vEUV8) to online dashboard
 
-* **Financial Waste**: Identified a significant *inventory issue*, revealing the clinic purchased €2.1M in medications while only prescribing €1.3M, tying up substantial capital.
+## What I built
 
-* **Key Disease Trends**: Confirmed Hypertrophic Cardiomyopathy and Hip Dysplasia as top diagnoses, but uncovered that Cancer treatments led in average cost per patient (€125/visit), informing pricing and inventory needs.
+The project shows that I can build end-to-end data products, manage cloud-native resources and communicate data insights to drive core business decisions. Its main technical parts:
 
-* **Performance Drop**: The dashboard revealed a *strong decrease in patient visits*, triggering immediate recommendations for business investigation and intervention.
+- A 100% automated ETL pipeline on GCP, replacing the manual, local setups. It uses Data Transfer from Cloud Storage into BigQuery, and scheduled pipelines.
+- SQL regular expressions (RegEx) that clean and standardize messy source fields, such as owner names and phone numbers, for high data quality.
+- Two distinct BigQuery data models, each optimized for the performance of one business domain: medication inventory and costs, and patient diagnosis trends.
 
-* **Upside potential**: We treat mainly cats, dogs and hamsters. We should investigate in diversifying.
+The stack:
 
-This project validates my ability to build end-to-end data products, manage cloud-native resources, and communicate data insights effectively to drive core business decisions. Ready for the next challenge! 🚀
+| Area | Tool | Used for |
+|---|---|---|
+| Cloud platform | Google Cloud Platform (GCP) | Automation, Service Accounts, Data Transfer |
+| Data warehouse | BigQuery | High-speed storage, cleaning, transformation and direct BI connection |
+| Visualization | Looker Studio | Interactive KPI dashboards and data storytelling |
+| Foundational tech | SQL, Python, PostgreSQL, Git | |
 
+## Three pipeline architectures compared
 
-# Looking under the hood ⚡
+I went beyond the requirements to learn the pros and cons of different approaches. I compared three pipeline architectures for efficiency and readiness, from least to most automated:
 
-The following is targeted at the technically interested reader.
+| Architecture | Setup | Automation |
+|---|---|---|
+| 1. Local/Manual | Pure PostgreSQL setup for all tasks | 100% manual and inefficient |
+| 2. Pythonic | Local storage, Python cleaning and modeling, BigQuery ingestion via API | Partially automated |
+| 3. Google Cloud (final delivery) | GCP services: Storage, Data Transfer, BigQuery Pipeline functions | Fully automated end-to-end, highly efficient and production-ready |
 
+> **Key takeaway**: GCP tools integrate well with each other, so you can automate the whole data delivery process and make it ready for enterprise use.
+
+## Looking under the hood
+
+This part is for technical readers.
 
 ### The data
 
-The data is given in three CSV-files requiring cleaning and transformation into two different data models each suitable to answer two different sets of business questions via dashboarding in Looker Studio. 
+The data comes in three CSV files. They need cleaning and transformation into two different data models. Each model suits one of two sets of business questions, answered with dashboards in Looker Studio.
 
 | `patients.csv` | `visits.csv`           | `invoices.csv`      |  
 |------------------|---------------------------|----------------------|
 | <a href="Images/table_patients.png"><img src="Images/\table_patients.png" width="80"/></a> | <a href="Images/table_visits.png"><img src="Images/table_visits.png" width="80"/></a> | <a href="Images/table_invoices.png"><img src="Images/table_invoices.png" width="80"/></a> |
 
+### Two data models
 
-### Two datamodels
+Best practice is to start from the business questions and dashboard requirements, then work backwards to a suitable data model.
 
-Best practice is to first consider business questions and dashboard requirements and then reverse engineer backwards to a suitable datamodel. 
+The business questions addressed `two domains`:
 
-As the business questions were adressing `two domains`, costs of medication and inventory data (in/out) and patient diagnosis, prescribed meds, breed, type I opted for `two data models` as well. This allows smooth transformation and aggregating data for good performance in final visualization with Looker Studio.
+- costs of medication and inventory data (in/out)
+- patient diagnosis, prescribed meds, breed and type
+
+So I opted for `two data models` as well. This allows smooth transformation and aggregation, and good performance in the final visualization with Looker Studio.
 
 ### Cleaning requirements
 
-Initial quality check showed minor [anomalies](Images/GCP_05_data_anomalies.jpg) which can be cleaned at ease.
+An initial quality check showed minor [anomalies](Images/GCP_05_data_anomalies.jpg) that are easy to clean:
 
-* ``Name fields`` including all trouble (Prefix, suffix, lower-/upper case confusion, firstname, lastname all in one cell)
-* ``Inconsistencies`` in upper lower case for string columns
+* ``Name fields`` with every kind of trouble: prefix, suffix, mixed upper and lower case, first name and last name all in one cell
+* ``Inconsistencies`` in upper and lower case in string columns
 * ``Missing values`` (real NA and '') and white space
 * Inconsistent categorical data (e.g. 'Unknown' and 'No breed')
 * ``Phone numbers`` with ``non-numeric characters`` like '-+,()'
 
-For cleaning of name field and phone numbers **Regular Expressions** are a wonderful solution, fast and efficient. *SQL example*:
+**Regular Expressions** clean the name field and phone numbers fast and efficiently. *SQL example*:
 ```
 -- Extract prefix (title)
   REGEXP_EXTRACT(owner_name, r'(?i)\b(Dr|Mr|Mrs|Ms|Prof)\.?\b') AS extracted_prefix,
@@ -104,14 +97,14 @@ For cleaning of name field and phone numbers **Regular Expressions** are a wonde
   AS owner_name_clean,
 ```
 
-### Pipeline and Automation
+### Pipeline and automation
 
 | Step | Solution           | Comments      |  
 |------------------|---------------------------|----------------------|
-| Data upload | [Google Cloud storage bucket](Images/GCP_01_cloud_storage.jpg) with access rights for customer | Use personalized account of Service Account for M:M communiation. |
-| Data ingestion | Scheduled [Google Data Transfer](Images/GCP_04_automated_datatransfer_check.jpg) into prepared Big Query datasets and tables. Data gets mirrored for full update. | Chance for improvement: Use of Google Cloud Functions to automatically detect new files and start workflow |
-| ETL-Pipeline | Separate scripts for cleaning and transformation on three [data layers](Images/gcp_07_tables_ready.jpg) (stage, integration, consumer). Automation via [Big Query Pipeline](Images/gcp_08_pipeline_scheduler.jpg) functionality | Manual script for [quality check](Images/gcp_09_quality_control.jpg). Change for improvement: Automization with DBT |
-| Visualization | [Looker Studio](https://lookerstudio.google.com/s/k1Ack_vEUV8) directly connected to Big Query with data refresh every 12 hours | Chance for improvement: Use Google Groups for better access control | 
+| Data upload | [Google Cloud storage bucket](Images/GCP_01_cloud_storage.jpg) with access rights for customer | Use personalized account of Service Account for M:M communication. |
+| Data ingestion | Scheduled [Google Data Transfer](Images/GCP_04_automated_datatransfer_check.jpg) into prepared BigQuery datasets and tables. Data gets mirrored for a full update. | Chance for improvement: use Google Cloud Functions to detect new files and start the workflow automatically |
+| ETL pipeline | Separate scripts for cleaning and transformation on three [data layers](Images/gcp_07_tables_ready.jpg) (stage, integration, consumer). Automation via the [BigQuery Pipeline](Images/gcp_08_pipeline_scheduler.jpg) functionality | Manual script for [quality check](Images/gcp_09_quality_control.jpg). Chance for improvement: automation with DBT |
+| Visualization | [Looker Studio](https://lookerstudio.google.com/s/k1Ack_vEUV8) directly connected to BigQuery with data refresh every 12 hours | Chance for improvement: use Google Groups for better access control | 
 
 ### Repo structure
 ```
